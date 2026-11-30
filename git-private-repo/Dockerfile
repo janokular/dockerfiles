@@ -24,7 +24,11 @@ RUN touch /home/git/.ssh/authorized_keys \
 # checkov:skip-CKV_DOCKER_1:SSH is the primary service of this Git server
 EXPOSE 22
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+HEALTHCHECK \
+    --interval=30s \
+    --timeout=5s \
+    --start-period=10s \
+    --retries=3 \
     CMD ["pgrep", "sshd"]
 
 # checkov:skip=CKV_DOCKER_3:sshd requires root privileges
