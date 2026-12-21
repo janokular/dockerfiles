@@ -1,5 +1,9 @@
 services:
   git:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      no_cache: true
     image: git:1
     container_name: git
     restart: unless-stopped
